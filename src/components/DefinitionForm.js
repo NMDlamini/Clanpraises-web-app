@@ -1,6 +1,6 @@
 import { useState } from "react"
 import StarRatingInterActive from "./FiveStarRatingInterActive"
-import Validations from "./Validations";
+import Validations from "../hooks/Validations";
 
 export function DefinitionForm({loading, error, onSubmit, popLoginModal, index, autoFocus = false, initialValue = "",}) {
   

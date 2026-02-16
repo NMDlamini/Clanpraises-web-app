@@ -11,6 +11,13 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
 
   //const navigate = useNavigate(); 
 
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true); // runs only after hydration
+  }, []);
+
+
   const inputRef = useRef(null);
 
   const [fetchedPosts, setFetchedPosts] = useState();
@@ -71,7 +78,7 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
   const handleFocus = () => {
     console.log('Input box clicked!');
 
-    //console.log(fetchedPosts);
+    console.log(fetchedPosts);
     //console.log(fetchedPosts.post); 
     //setIsActive(true);  // Change the state to active
 
@@ -87,6 +94,7 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
       const uniPostsWithSugg = addStringsToObjects(uniquePosts, SuggFormat, 'suggestion')
 
       const DropDown1 = uniPostsWithSugg.map(item => item.suggestion);
+      console.log(DropDown1)
       //setAllClanNamesInDB(DropDown1);
       //const DropDown = [...new Set(DropDown1.map(str => str.toLowerCase()))];
       
@@ -98,6 +106,7 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
           item.toLowerCase().includes(query.toLowerCase())
             );
           setSuggestions(filteredSuggestions);
+          console.log(suggestions)
         } 
         else {
         setSuggestions([]);
@@ -163,7 +172,7 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
     const DropDown1 = ArrayList.map(item => `${item.title} (${item.tribe})`.toLowerCase());
 
     ArrayList.forEach(post => {
-        post.suggestion = `${post.title} (${post.tribe})`.toLowerCase();
+        post.suggestion = `${post.title} (${post.tribe_.praises_Singular})`.toLowerCase();
     });
     console.log(ArrayList);
     setArrayListWithSugg(ArrayList);
@@ -177,7 +186,7 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
     setStoredSugg(DropDown);
 
     uniqueArr.forEach(post => {
-      post.suggestion = `${post.title} (${post.tribe})`.toLowerCase();
+      post.suggestion = `${post.title} (${post.tribe_.praises_Singular})`.toLowerCase();
     });
     console.log(uniqueArr);
 
@@ -318,17 +327,19 @@ const SearchBarWithSuggestions = ({setButtonBorderBold, setButtonBorderNormal}) 
       {isSearchTelescopeVisible && (
         <FaSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500/50" />
       )}
+      {hydrated && (
       <input
         type="text"
-        placeholder="Search Literature..."
+        placeholder="search Clan name..."
         value={searchTerm}
         onChange={handleInputChange}
         onFocus={handleFocus}
-        style={{backgroundColor: 'rgb(255 255 255 / 0.8)', border: '1.5px solid #fbbf24' }}
-        className="w-full p-2 md:p-2 lg:p-3 rounded border-1.5 border-amber-400 box-border bg-[#fff7ed]"
+        style={{backgroundColor: 'rgb(255 255 255 / 0.8)', border: '1.5px solid #ca8a04' }} //#fbbf24
+        className="w-full p-2 md:p-2 lg:p-3 rounded border-1.5 border-amber-400 box-border bg-[#eae2d9]"
         //onBlur={console.log('clicked')}
         //style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ccc',boxSizing: 'border-box',}}
       />
+      )}
       {suggestions.length > 0 && (
         <ul
           style={{listStyleType: 'none', padding: '0', margin: '5px 0', border: '1px solid #ca8a04', borderRadius: '4px',

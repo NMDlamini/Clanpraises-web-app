@@ -1,10 +1,10 @@
 import './styles.css'
 import React from 'react';
-import { ToastContainer } from 'react-toastify';
+import Footer from '../components/Footer';
 
 /** @type {import('next').Metadata} */
 export const metadata = {
-    title: 'React App',
+    title: 'ilan.my',
     description: 'Web site created with Next.js.',
     themecolor: '#000000',
   };
@@ -21,9 +21,12 @@ export default function RootLayout({ children }) {
     {/*<meta name="theme-color" content="#000000" />*/}
     {/*<link href="./styles.css" rel="stylesheet" />*/}
   </head>
-  <body>
+  <body className="min-h-screen flex flex-col">
     {/*<p>Root Layout - skeleton</p>*/}
-  <div id="root">{children}</div>
+  <div id="root" className="flex-grow">{children}</div>
+  <footer className="text-sm text-gray-600 mt-8">
+          <Footer/>
+  </footer>
   </body>
 </html>
 

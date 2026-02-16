@@ -44,16 +44,16 @@ export default function AddClanPraise ({buttonBorderState}) {
       }
     
       const handleOpen_ClanPraise_Modal = () => {
-        //const isUserSignedIn = JSON.parse(localStorage.getItem('isUserSignedIn'));
+        const isUserSignedIn = JSON.parse(localStorage.getItem('isUserSignedIn'));
 
-        setShow_AddClanPraise_Modal(true)
-        /*if (isUserSignedIn.isUserSignedIn===false){
+        //setShow_AddClanPraise_Modal(true)
+        if (isUserSignedIn.isUserSignedIn===false){
            // console.log("not signed ")
             handleOpenLogInModal()
         }
         else{
         setShow_AddClanPraise_Modal(true)
-        }*/
+        }
       }
     
     const AddClanPraise_Modal = ({ show, onClose }) => {
@@ -140,7 +140,7 @@ export default function AddClanPraise ({buttonBorderState}) {
             {show && (
               <div className="modal-backdrop">
                 <div className="modal">
-              <button className="close-button" onClick={handleClose}>Close</button>
+              <button className="p-1 mb-1 text-xs bg-red-700/70" onClick={handleClose}>Close</button>
               {isSignUpCompVisible && <SignUpComp onDataChange={handleChildData} />}
               {isSignInCompVisible && <SignInComp onDataChange={handleChildData} />}
               </div>
@@ -158,11 +158,11 @@ export default function AddClanPraise ({buttonBorderState}) {
         <LogInModal show={showLogInModal} handleClose={handleCloseLogInModal} isSignUpCompVisible={isSignUpCompVisible} setIsSignUpCompVisible={setIsSignUpCompVisible} isSignInCompVisible={isSignInCompVisible} setIsSignInCompVisible={setIsSignInCompVisible} setShowLogInModal={setShowLogInModal}></LogInModal>
         <div className=''>
         <IconBtn
-        Icon={props => <SimpleSvgIcon {...props} size={30} className='text-amber-900'/>}
+        Icon={props => <SimpleSvgIcon {...props} size={30} className='text-amber-900 py-0'/>}
         onClick={handleOpen_ClanPraise_Modal}
                     //backgroundColor: '#fff7ed'                                                  #ca8a04                   
         style={{backgroundColor: 'rgb(254 252 232 / 0.9)', border: buttonBorderState ? '2px solid #fbbf24' : '1.5px solid #fbbf24', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)'}}>
-        <p className='text-amber-900'>Add Literature</p>
+        <p className='text-amber-900 normal-case text-[14px]'>Add Clan-praise</p>
         </IconBtn>
         </div>
         </div>

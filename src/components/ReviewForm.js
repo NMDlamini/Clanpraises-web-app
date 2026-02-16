@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 import StarRatingInterActive from "./FiveStarRatingInterActive"
-import Validations from "./Validations";
+import Validations from "../hooks/Validations";
 
 export function ReviewForm({loading, error, onSubmit, reviewee, popLoginModal, postId, autoFocus = false, initialValue = "",}) {
 
